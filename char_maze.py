@@ -15,7 +15,7 @@ app_name = 'char_maze.py'
 
 def print_map(maze_map, show_deadends = False):
     string_map = {Cell_Type.WALL: "XX",
-                  Cell_Type.SOLUTION: "()",
+                  Cell_Type.SOLUTION: "::",
                   Cell_Type.UNTOUCHED: "  ",
                   Cell_Type.DEADEND: "++"}
     if not show_deadends:
