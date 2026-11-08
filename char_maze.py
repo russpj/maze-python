@@ -100,9 +100,18 @@ def main(arguments):
 
     maze = Maze(rows, columns)
     maze.create_maze_dfs(verbose)
+    if verbose:
+        print(f'Maze creation time: {process_time()-time_start}')
+        time_interval = process_time()
     map = maze.maze_map()
+    if verbose:
+        print(f'Map creation time: {process_time()-time_interval}')
+        time_interval = process_time()
     if solve:
         map.solve(verbose)
+        if verbose:
+            print(f'Solution time: {process_time()-time_interval}')
+            time_interval = process_time()
 
     if png_filename:
         if verbose:
@@ -111,9 +120,12 @@ def main(arguments):
         image.save(png_filename)
     else:
        print_map(map, show_deadends=show_failures)
+    if verbose:
+        print(f'Printing time: {process_time()-time_interval}')
+        time_interval = process_time()
 
     time_end = process_time()
-    print(f'Time taken: {time_end - time_start} seconds.')
+    print(f'Total time taken: {time_end - time_start} seconds.')
 
     return
 
