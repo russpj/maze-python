@@ -13,11 +13,16 @@ import png
 app_name = 'char_maze.py'
 
 
-def print_map(maze_map, show_deadends = False):
+def print_map(maze_map, show_solution = False, show_deadends = False):
     string_map = {Cell_Type.WALL: "XX",
-                  Cell_Type.SOLUTION: "::",
+                  Cell_Type.SOLUTION: "  ",
+                  Cell_Type.UNTOUCHED: "++",
+                  Cell_Type.DEADEND: "::"} if show_solution \
+                  else \
+                  {Cell_Type.WALL: "XX",
+                  Cell_Type.SOLUTION: "  ",
                   Cell_Type.UNTOUCHED: "  ",
-                  Cell_Type.DEADEND: "++"}
+                  Cell_Type.DEADEND: "  "}
     if not show_deadends:
         string_map[Cell_Type.DEADEND] = string_map[Cell_Type.UNTOUCHED]
     
@@ -119,7 +124,7 @@ def main(arguments):
         image = make_image(map, show_deadends=show_failures)
         image.save(png_filename)
     else:
-       print_map(map, show_deadends=show_failures)
+       print_map(map, show_solution=solve, show_deadends=show_failures)
     if verbose:
         print(f'Printing time: {process_time()-time_interval}')
         time_interval = process_time()
